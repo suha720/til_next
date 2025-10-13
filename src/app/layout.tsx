@@ -1,4 +1,6 @@
-// import './'
+import Link from "next/link";
+import "./globals.css";
+import styles from "@/app/layout.module.css";
 
 interface RootLayoutProps {
   children: React.ReactNode;
@@ -6,12 +8,14 @@ interface RootLayoutProps {
 
 function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html>
+    <html lang="ko">
       <body>
-        <div className="wrap">
-          <header></header>
+        <div className={styles.container}>
+          <header>
+            <Link href={"/"}>👕 Shopping Mall 👔</Link>
+          </header>
           <main>{children}</main>
-          <footer></footer>
+          <footer>하단</footer>
         </div>
       </body>
     </html>
