@@ -9,6 +9,7 @@ import { Suspense } from "react";
 interface SerchResultProps {
   keyword: string;
 }
+
 async function SearchResult({ keyword }: SerchResultProps) {
   // 일부러 시간을 지연시킴
   await delay(1500);
@@ -35,6 +36,23 @@ async function SearchResult({ keyword }: SerchResultProps) {
 interface PageProps {
   searchParams: Promise<{ keyword: string }>;
 }
+
+export const generateMetadata = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ keyword: string }>;
+}) => {
+  const { keyword } = await searchParams;
+  return {
+    title: `상품 ${keyword} 검색 페이지`,
+    description: `상품 ${keyword} 검색 페이지입니다.`,
+    openGraph: {
+      title: `상품 ${keyword} 검색 페이지`,
+      description: `상품 ${keyword} 검색 페이지입니다.`,
+      images: [{ url: "/thumbnail.png" }],
+    },
+  };
+};
 
 async function Page({ searchParams }: PageProps) {
   const { keyword } = await searchParams;

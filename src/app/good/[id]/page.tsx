@@ -5,6 +5,34 @@ import ReviewForm from "@/components/ReviewForm";
 import { GoodDataType } from "@/types/types";
 import Image from "next/image";
 
+// SEO
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) => {
+  const { id } = await params;
+
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/products/${id}`
+    );
+    const good: GoodDataType = await res.json();
+    const { title, description, image } = good;
+    return {
+      title: `상품 ${title} 상세 페이지`,
+      description: `상품 설명 - ${description}`,
+      openGraph: {
+        title: `상품 ${title} 상세 페이지`,
+        description: `상품 설명 - ${description}`,
+        images: [{ url: image }],
+      },
+    };
+  } catch (error) {
+    console.log(error);
+  }
+};
+
 // 제품 상세 정보 출력 컴포넌트 :  components 에 별도로 추출하길 권장
 interface GoodDetailProps {
   id: string;
