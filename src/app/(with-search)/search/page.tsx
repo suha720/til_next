@@ -1,6 +1,6 @@
 import styles from "@/app/(with-search)/search/page.module.css";
 import GoodItem from "@/components/GoodItem";
-import { GoodDataType } from "@/tpyes/types";
+import { GoodDataType } from "@/types/types";
 import { delay } from "@/util/delay";
 import { Suspense } from "react";
 

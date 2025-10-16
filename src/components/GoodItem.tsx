@@ -1,7 +1,8 @@
-import { GoodDataType } from "@/tpyes/types";
+import { GoodDataType } from "@/types/types";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "@/components/GoodItem.module.css";
+import { DeleteBt } from "./DeleteBt";
 
 const GoodItem = ({ id, title, image, category, rating }: GoodDataType) => {
   return (
@@ -15,6 +16,7 @@ const GoodItem = ({ id, title, image, category, rating }: GoodDataType) => {
           Rating : {rating.rate} | {rating.count}
         </div>
       </div>
+      {/* <DeleteBt id={id}/> */}
     </Link>
   );
 };

@@ -2,7 +2,7 @@ import styles from "@/app/(with-search)/page.module.css";
 import GoodItem from "@/components/GoodItem";
 import GoodItemListSkeleton from "@/components/skeletion/GoodItemListSkeleton";
 import GoodItemSkeleton from "@/components/skeletion/GoodItemSkeleton";
-import { GoodDataType } from "@/tpyes/types";
+import { GoodDataType } from "@/types/types";
 import { delay } from "@/util/delay";
 import { Suspense } from "react";
 
